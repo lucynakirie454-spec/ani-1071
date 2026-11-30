@@ -1,41 +1,69 @@
 #include <iostream>
+#include <string>
 
 int main()
 {
-    int largeur, hauteur;
-       std::cin >> largeur >> hauteur;
-
-        int n;
+    int n;
     std::cin >> n;
 
-        int dedans = 0;
-    int horsEcran = 0;
+        bool trameOuverte = false;
+      int dessinsEnAttente = 0;
+      int images = 0;
+    int perdus = 0;
 
     for (int i = 0; i < n; i++)
     {
-        int x, y;
-        std::cin >> x >> y;
+           std::string operation;
+        std::cin >> operation;
 
-        int ecranX = x;
-        int ecranY = hauteur - 1 - y;
-
-        std::cout << ecranX << " " << ecranY << '\n';
-
-        if (ecranX >= 0 &&
-            ecranX < largeur &&
-            ecranY >= 0 &&
-            ecranY < hauteur)
+        if (operation == "CLEAR")
         {
-            dedans++;
+            if (trameOuverte)
+            {
+                perdus += dessinsEnAttente;
+                dessinsEnAttente = 0;
+                std::cout << "rouverte\n";
+            }
+            else
+            {
+                std::cout << "ouverte\n";
+            }
+
+            trameOuverte = true;
         }
-        else
+        else if (operation == "DESSIN")
         {
-            horsEcran++;
+            if (trameOuverte)
+            {
+                     dessinsEnAttente++;
+                 std::cout << "dessine\n";
+            }
+            else
+            {
+                perdus++;
+                std::cout << "perdu\n";
+            }
+        }
+        else if (operation == "DISPLAY")
+        {
+            if (trameOuverte)
+            {
+                images++;
+                  dessinsEnAttente = 0;
+                 trameOuverte = false;
+                std::cout << "presentee\n";
+            }
+            else
+            {
+                std::cout << "ignoree\n";
+            }
         }
     }
 
-       std::cout << "DEDANS " << dedans << '\n';
-    std::cout << "HORS ECRAN " << horsEcran << '\n';
+             perdus += dessinsEnAttente;
+
+        std::cout << "IMAGES " << images << '\n';
+    std::cout << "PERDUS " << perdus << '\n';
 
     return 0;
 }
