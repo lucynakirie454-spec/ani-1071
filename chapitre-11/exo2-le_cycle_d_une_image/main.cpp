@@ -1,69 +1,38 @@
 #include <iostream>
-#include <string>
 
-int main()
-{
-    int n;
-    std::cin >> n;
+int main(){
+             int largeur, hauteur, octetsParPixel;
+          std::cin >> largeur >> hauteur >> octetsParPixel;
 
-        bool trameOuverte = false;
-      int dessinsEnAttente = 0;
-      int images = 0;
-    int perdus = 0;
+        int n;
+       std::cin >> n;
 
-    for (int i = 0; i < n; i++)
-    {
-           std::string operation;
-        std::cin >> operation;
+         int dedans = 0;
 
-        if (operation == "CLEAR")
-        {
-            if (trameOuverte)
-            {
-                perdus += dessinsEnAttente;
-                dessinsEnAttente = 0;
-                std::cout << "rouverte\n";
-            }
-            else
-            {
-                std::cout << "ouverte\n";
-            }
+    for (int i = 0; i < n; i++) {
+           int x, y;
+            std::cin >> x >> y;
 
-            trameOuverte = true;
+        if (x < 0 || x >= largeur ||
+            y < 0 || y >= hauteur) {
+            std::cout << "HORS\n";
         }
-        else if (operation == "DESSIN")
+        else
         {
-            if (trameOuverte)
-            {
-                     dessinsEnAttente++;
-                 std::cout << "dessine\n";
-            }
-            else
-            {
-                perdus++;
-                std::cout << "perdu\n";
-            }
-        }
-        else if (operation == "DISPLAY")
-        {
-            if (trameOuverte)
-            {
-                images++;
-                  dessinsEnAttente = 0;
-                 trameOuverte = false;
-                std::cout << "presentee\n";
-            }
-            else
-            {
-                std::cout << "ignoree\n";
-            }
+                 int decalage = (y * largeur + x) * octetsParPixel;
+
+               std::cout << decalage << '\n';
+
+            dedans++;
         }
     }
 
-             perdus += dessinsEnAttente;
+            int ligne = largeur * octetsParPixel;
+    int taille = largeur * hauteur * octetsParPixel;
 
-        std::cout << "IMAGES " << images << '\n';
-    std::cout << "PERDUS " << perdus << '\n';
+           std::cout << "LIGNE " << ligne << '\n';
+       std::cout << "TAILLE " << taille << '\n';
+    std::cout << "DEDANS " << dedans << '\n';
 
     return 0;
 }
