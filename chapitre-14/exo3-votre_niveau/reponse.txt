@@ -1,0 +1,23 @@
+Le passage qui demande un saut precis :
+```
+Dans mon niveau, le trou ouvert se trouve entre les colonnes 8 et 10.
+Il mesure exactement 3 cases de largeur.
+Le programme affiche TROU 8 10 OUVERT et SAUTS PRECIS 1.
+Le joueur doit donc effectuer un saut precis pour franchir ce passage.
+```
+
+Ce que le verificateur ne voit pas :
+```
+Le verificateur ne controle pas les mouvements reels du joueur.
+Il ne sait pas si le joueur peut atteindre toutes les pieces.
+Il ne verifie pas la hauteur des obstacles ni la vitesse du personnage.
+Il examine seulement les trous du sol et leur largeur.
+```
+
+Pourquoi un niveau se teste :
+```
+Un niveau est compose de donnees qui peuvent contenir des erreurs.
+Le programme permet de detecter les lignes de mauvaise longueur.
+Il verifie aussi si les trous sont ouverts ou bouches.
+Tester un niveau permet de trouver des problemes avant de le proposer au joueur.
+```
