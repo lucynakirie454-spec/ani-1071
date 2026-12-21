@@ -5,7 +5,7 @@
 
 using namespace std;
 
-// Verifier si la piece touche un obstacle
+
 bool collision(const vector<string>& grille,
                const vector<string>& piece,
                int W, int H,
@@ -21,7 +21,6 @@ bool collision(const vector<string>& grille,
             int px = cx;
             int py = cy;
 
-            // Appliquer les rotations
             for (int i = 0; i < r; i++) {
                 int nouveauX = 3 - py;
                 int nouveauY = px;
@@ -33,12 +32,12 @@ bool collision(const vector<string>& grille,
             int gx = x + px;
             int gy = y + py;
 
-            // Collision avec les murs ou le sol
+ 
             if (gx < 0 || gx >= W || gy >= H) {
                 return true;
             }
 
-            // Collision avec la pile
+   
             if (gy >= 0 && grille[gy][gx] == '#') {
                 return true;
             }
@@ -81,7 +80,7 @@ int main() {
         if (action == 'R') {
             int nouvelleRotation = (r + 1) % 4;
 
-            // Essai direct
+         
             if (!collision(grille, piece, W, H,
                            nouvelleRotation, x, y)) {
 
@@ -89,7 +88,7 @@ int main() {
                 printf("R DIRECT\n");
             }
 
-            // Essai une case a gauche
+
             else if (!collision(grille, piece, W, H,
                                 nouvelleRotation, x - 1, y)) {
 
@@ -100,7 +99,6 @@ int main() {
                 printf("R GAUCHE\n");
             }
 
-            // Essai une case a droite
             else if (!collision(grille, piece, W, H,
                                 nouvelleRotation, x + 1, y)) {
 
@@ -111,7 +109,7 @@ int main() {
                 printf("R DROITE\n");
             }
 
-            // Rotation refusee
+
             else {
                 printf("R REFUSE\n");
             }
