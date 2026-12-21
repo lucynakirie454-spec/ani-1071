@@ -1,0 +1,29 @@
+Le test qui dit pas encore :
+```
+Je prends un niveau avec une seule piece restante.
+Le joueur se trouve en colonne 1, ligne 1.
+Il effectue un deplacement qui ne ramasse pas cette piece.
+Le programme doit afficher 1 1 RESTE |.
+Comme il reste une piece, il doit afficher PAS ENCORE GAGNE.
+```
+
+Le test qui dit gagne :
+```
+Je prends le meme niveau avec une seule piece.
+Le joueur se trouve en colonne 1, ligne 1.
+La piece est en colonne 2, ligne 1.
+Le joueur effectue le deplacement 1 0.
+Il ramasse la derniere piece.
+Le programme doit afficher 2 1 RESTE AUCUNE.
+Puis il affiche GAGNE AU PAS 1.
+```
+
+Pourquoi le premier compte le plus :
+```
+La victoire doit etre annoncee exactement au premier pas
+ou toutes les pieces ont ete ramassees.
+Si le programme annonce la victoire trop tot,
+le joueur peut gagner alors qu'il reste encore des pieces.
+Si le programme annonce la victoire trop tard,
+il ne respecte pas le moment reel de la victoire.
+```
