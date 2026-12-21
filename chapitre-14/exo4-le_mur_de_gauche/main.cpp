@@ -1,67 +1,70 @@
 #include <cstdio>
-#include <cstring>
+#include <string>
+#include <iostream>
 
 int main() {
-    char couloir[100000];
-    scanf("%99999s", couloir);
+    int I, G, n;
+    std::cin >> I >> G >> n;
 
-    int x, demi, v, n;
-    scanf("%d %d %d %d", &x, &demi, &v, &n);
+    std::string meilleurNom = "AUCUN";
+    long long meilleureHauteur = -1;
 
-    int longueur = (int)strlen(couloir);
-    
-    for (int mode = 0; mode < 2; mode++) {
-        int position = x;
-        int sortieMax = 0;
-        int arrets = 0;
+    for (int i = 0; i < n; i++) {
+        std::string nom, touches;
+        std::cin >> nom >> touches;
 
-        for (int i = 0; i < n; i++) {
-        
-            position -= v;
+        long long hauteur = 0;
+        long long vitesse = 0;
+        long long hauteurMax = 0;
 
-            int bord = position - demi;
-            int colonne;
+        int sauts = 0;
+        bool pose = true;
 
-            if (mode == 0) {
+        for (char touche : touches) {
 
-                colonne = bord / 1000;
+            // 1. Declencher un saut uniquement au sol
+            if (touche == '1' && pose) {
+                vitesse = I;
+                sauts++;
+            }
+
+            // 2. Couper la vitesse si la touche est relachee
+            else if (touche == '0' && vitesse > 0) {
+                vitesse /= 2;
+            }
+
+            // 3. Appliquer la gravite
+            vitesse -= G;
+
+            // 4. Mettre a jour la hauteur
+            hauteur += vitesse;
+
+            // 5. Verifier le contact avec le sol
+            if (hauteur <= 0) {
+                hauteur = 0;
+                vitesse = 0;
+                pose = true;
             } else {
-
-                colonne = bord / 1000;
-
-                if (bord < 0 && bord % 1000 != 0) {
-                    colonne--;
-                }
+                pose = false;
             }
 
-            bool mur = false;
-
-            if (colonne < 0 || colonne >= longueur) {
-                mur = true;
-            } else if (couloir[colonne] == '#') {
-                mur = true;
-            }
-
-            if (mur) {
-                position = (colonne + 1) * 1000 + demi;
-                arrets++;
-            }
-
-            bord = position - demi;
-
-            if (bord < 0 && -bord > sortieMax) {
-                sortieMax = -bord;
+            // Garder la hauteur maximale
+            if (hauteur > hauteurMax) {
+                hauteurMax = hauteur;
             }
         }
 
-        if (mode == 0) {
-            printf("TRONQUE %d SORTIE %d ARRETS %d\n",
-                   position, sortieMax, arrets);
-        } else {
-            printf("PLANCHER %d SORTIE %d ARRETS %d\n",
-                   position, sortieMax, arrets);
+        printf("%s HAUTEUR %lld SAUTS %d\n",
+               nom.c_str(), hauteurMax, sauts);
+
+        // En cas d'egalite, conserver le premier
+        if (hauteurMax > meilleureHauteur) {
+            meilleureHauteur = hauteurMax;
+            meilleurNom = nom;
         }
     }
+
+    printf("PLUS HAUT %s\n", meilleurNom.c_str());
 
     return 0;
 }
