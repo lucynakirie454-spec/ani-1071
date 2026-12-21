@@ -1,0 +1,23 @@
+Ce qui change entre A et B :
+```
+Les symboles affiches changent selon la palette utilisee.
+Dans le scenario A, la ligne ..v.. devient ..3.. dans le scenario B.
+La ligne .jvvo devient .2337.
+La ligne cjjvo devient 12237.
+```
+
+Ce qui ne change jamais :
+```
+La taille de la grille reste identique : 5 colonnes et 4 lignes.
+Les positions des pieces ne changent pas.
+Les cases vides restent representees par un point.
+Le nombre de cases occupees reste identique dans les deux scenarios : CASES 9.
+```
+
+Pourquoi la couleur n'est pas une regle :
+```
+La couleur appartient uniquement a l'affichage du jeu.
+La grille conserve les memes pieces aux memes positions.
+Changer la palette modifie seulement les symboles visibles.
+Cela ne change ni les collisions, ni les mouvements, ni les regles du Tetris.
+```
