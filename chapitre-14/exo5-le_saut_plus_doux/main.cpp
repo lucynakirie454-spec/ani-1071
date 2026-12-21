@@ -28,18 +28,18 @@ int main() {
                 sauts++;
             }
 
-            // 2. Couper la vitesse si la touche est relachee
+    
             else if (touche == '0' && vitesse > 0) {
                 vitesse /= 2;
             }
 
-            // 3. Appliquer la gravite
+
             vitesse -= G;
 
-            // 4. Mettre a jour la hauteur
+
             hauteur += vitesse;
 
-            // 5. Verifier le contact avec le sol
+
             if (hauteur <= 0) {
                 hauteur = 0;
                 vitesse = 0;
@@ -48,7 +48,6 @@ int main() {
                 pose = false;
             }
 
-            // Garder la hauteur maximale
             if (hauteur > hauteurMax) {
                 hauteurMax = hauteur;
             }
@@ -57,7 +56,6 @@ int main() {
         printf("%s HAUTEUR %lld SAUTS %d\n",
                nom.c_str(), hauteurMax, sauts);
 
-        // En cas d'egalite, conserver le premier
         if (hauteurMax > meilleureHauteur) {
             meilleureHauteur = hauteurMax;
             meilleurNom = nom;
