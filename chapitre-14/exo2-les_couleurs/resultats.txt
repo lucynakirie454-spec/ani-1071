@@ -1,0 +1,12 @@
+SCENARIO A
+.....
+..v..
+.jvvo
+cjjvo
+CASES 9
+SCENARIO B
+.....
+..3..
+.2337
+12237
+CASES 9
