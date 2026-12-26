@@ -1,0 +1,60 @@
+
+
+La taille de case que j'ai choisie :
+```
+
+J'ai choisi des cases de 16 unites dans un monde
+de 1000 par 1000 unites.
+
+Chaque disque possede un rayon de 5 unites.
+
+Le diametre de chaque disque est donc de 10 unites.
+
+Une case de 16 unites permet de rechercher les
+collisions dans la case du disque et ses huit voisines.
+
+Cela permet de detecter les collisions qui se
+produisent entre deux cases voisines.
+```
+
+Ce que les deux courbes montrent :
+```
+La methode naive effectue beaucoup de tests.
+
+Pour 100 disques, elle effectue 4950 tests.
+
+Pour 1600 disques, elle effectue 1279200 tests.
+
+La methode avec grille effectue beaucoup moins de tests.
+
+Pour 100 disques, elle effectue 12 tests.
+
+Pour 1600 disques, elle effectue 2907 tests.
+
+La grille reduit donc fortement le nombre de
+comparaisons entre les disques.
+
+Cependant, le temps d'execution depend aussi
+du travail necessaire pour construire la grille.
+
+Les mesures montrent que moins de tests ne
+signifie pas toujours moins de temps.
+```
+
+Comment j'ai verifie que la grille ne manque rien :
+```
+J'ai utilise les memes positions de disques
+pour les deux methodes.
+
+J'ai compare le nombre de collisions detectees
+par la methode naive et par la grille.
+
+La grille teste la case du disque ainsi que
+les huit cases voisines.
+
+Si les deux nombres de collisions sont differents,
+le programme affiche une erreur.
+
+Pour les cinq tailles testees, les deux methodes
+ont trouve le meme nombre de collisions.
+```
