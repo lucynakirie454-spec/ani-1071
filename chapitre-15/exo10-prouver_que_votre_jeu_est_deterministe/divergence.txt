@@ -1,1 +1,4 @@
-premier pas divergent : 40, pas ou ca se voit : 69, ecart au premier : 1
+premier pas divergent :
+```
+40, pas ou ca se voit : 69, ecart au premier : 1
+```
