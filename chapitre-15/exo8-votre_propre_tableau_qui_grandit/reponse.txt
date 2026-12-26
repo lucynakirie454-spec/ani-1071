@@ -1,0 +1,60 @@
+Mes deux mesures :
+```
+J'ai effectue 10000 insertions dans deux tableaux.
+
+Avec la regle du doublement, j'ai obtenu 14 agrandissements
+et 16383 recopies.
+
+Avec la regle qui ajoute 10 places, j'ai obtenu
+1000 agrandissements et 4995000 recopies.
+
+Le doublement demande donc beaucoup moins de recopies.
+```
+
+
+Le calcul qui explique l'ecart :
+```
+
+Avec le doublement, les capacites successives sont :
+```
+1, 2, 4, 8, 16, 32, jusqu'a 16384.
+
+Le nombre de recopies est :
+
+0 + 1 + 2 + 4 + 8 + ... + 8192 = 16383.
+```
+
+Avec un ajout de 10 places, les capacites sont :
+```
+10, 20, 30, 40, jusqu'a 10000.
+
+Le nombre de recopies est :
+
+0 + 10 + 20 + 30 + ... + 9990.
+```
+
+La somme se calcule ainsi :
+```
+
+10 * 999 * 1000 / 2 = 4995000.
+
+Le doublement est plus efficace car la capacite
+augmente plus rapidement.
+```
+
+Ce que la regle des trois m'a evite :
+```
+
+La regle des trois permet de gerer correctement
+la memoire utilisee par mon tableau.
+
+Le constructeur de copie cree une copie independante.
+
+L'operateur d'affectation permet de copier un tableau
+dans un autre sans partager le meme pointeur.
+
+Le destructeur libere la memoire utilisee.
+
+Sans ces trois elements, le programme pourrait
+provoquer une double liberation de memoire.
+```
