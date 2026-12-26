@@ -1,0 +1,8 @@
+Ce que j'ai enregistre :
+J'ai utilise un mini-jeu de collecte de pieces avec une grille, des murs, un joueur et deux pieces. Le programme prepare 100 commandes de deplacement (dx, dy), puis rejoue ces memes commandes depuis la meme carte et la meme position initiale. Il compare les etats a chaque pas et les ecrit dans journal.txt.
+
+Pourquoi j'enregistre les entrees et pas les etats :
+Les entrees representent les decisions du joueur. Les rejouer oblige le jeu a recalculer ses mouvements, ses collisions avec les murs et ses pieces ramassees. Enregistrer directement les etats ne prouverait pas que les regles produisent deux fois le meme resultat.
+
+Combien de pas entre la cause et le symptome :
+Dans un second rejeu volontairement modifie, j'ajoute une unite de precision a chaque pas a partir du pas 40. Le premier ecart est de 1 au pas 40. Le seuil conventionnel de 30 unites est atteint au pas 69, soit 29 pas plus tard. Ce seuil est un indicateur numerique de demonstration, et non une observation visuelle du jeu.
